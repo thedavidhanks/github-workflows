@@ -1,0 +1,15 @@
+{
+  "name": "github-workflows",
+  "owner": {
+    "name": "thedavidhanks"
+  },
+  "description": "GitHub issue → pull request → roadmap workflow for Claude Code, plus the agents that do the work.",
+  "plugins": [
+    {
+      "name": "github-workflow",
+      "source": "./plugins/github-workflow",
+      "description": "Skills to file agent-ready issues, open checked pull requests against a protected base branch, keep a roadmap in sync with GitHub, report project status, and pick the next issue; a hook that holds gh pr create until the roadmap is checked; and code-writer, test-engineer, reviewer, and orchestration agents.",
+      "version": "1.0.0"
+    }
+  ]
+}
