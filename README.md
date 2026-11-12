@@ -62,13 +62,30 @@ and so on.
 From inside Claude Code:
 
 ```
-/plugin marketplace add c:/Users/dave_/workspace/GitHub-workflows
+/plugin marketplace add thedavidhanks/github-workflows
 /plugin install github-workflow@github-workflows
 ```
 
-Or from a shell: `claude plugin marketplace add <path-or-owner/repo>`,
-then `claude plugin install github-workflow@github-workflows`. Once this
-folder is pushed to GitHub, `owner/repo` works in place of the path.
+Or from a shell: `claude plugin marketplace add thedavidhanks/github-workflows`,
+then `claude plugin install github-workflow@github-workflows`. For local
+development on the plugin itself, pass the path to a clone instead of
+`owner/repo`.
+
+To have a repository offer the plugin to everyone who opens it, add
+this to its `.claude/settings.json`:
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "github-workflows": {
+      "source": { "source": "github", "repo": "thedavidhanks/github-workflows" }
+    }
+  },
+  "enabledPlugins": {
+    "github-workflow@github-workflows": true
+  }
+}
+```
 
 The hook needs `node` on `PATH` (Claude Code already requires it). The
 skills need `gh` signed in. Reading board fields also needs
