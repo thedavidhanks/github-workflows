@@ -8,8 +8,8 @@
     {
       "name": "github-workflow",
       "source": "./plugins/github-workflow",
-      "description": "Skills to file agent-ready issues, open checked pull requests against a protected base branch, keep a roadmap in sync with GitHub, report project status, and pick the next issue; a hook that holds gh pr create until the roadmap is checked; and code-writer, test-engineer, reviewer, and orchestration agents.",
-      "version": "1.0.0"
+      "description": "Skills to file agent-ready issues, open checked pull requests against a protected base branch, keep a roadmap and C4/sequence architecture diagrams in sync with GitHub, report project status, and pick the next issue; a hook that holds gh pr create until the roadmap and architecture page are checked; and code-writer, test-engineer, reviewer, and orchestration agents.",
+      "version": "1.1.0"
     }
   ]
 }
