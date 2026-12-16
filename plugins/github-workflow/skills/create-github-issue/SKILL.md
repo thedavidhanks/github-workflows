@@ -20,7 +20,7 @@ Build the project context described in
 first.
 This skill needs: **repo**, **visibility**, **companion repos**,
 **default assignee**, **board** and **phase source**, **spec path**,
-**audience**, **checks**, **sensitive data**, **human-only changes**,
+**architecture path**, **audience**, **checks**, **sensitive data**, **human-only changes**,
 and the existing labels. Read the repo's `CLAUDE.md` in full — its rules
 feed the agent prompt in step 5.
 
@@ -55,6 +55,14 @@ If the work belongs to no existing phase, say so and note whether the
 roadmap should gain or rescope a phase. That edit is the
 `github-workflow:update-roadmap` skill's, not this skill's — mention it in your reply
 rather than editing the roadmap.
+
+If the issue adds, removes, or replaces a part of the system (a
+service, job, database, queue, or external system) or a process users
+go through, the architecture page should draw it. That edit is the
+`github-workflow:update-architecture` skill's. After the issue is
+filed, offer to run update-architecture in **direct mode** with the new
+issue as its trigger. Skip the offer when the **architecture path** is
+`none` or the repo has no architecture page.
 
 When the project has a spec, cite the sections the behaviour comes from
 (`§N`).

@@ -1,9 +1,9 @@
 {
   "name": "github-workflow",
-  "version": "1.0.0",
-  "description": "Project-agnostic GitHub workflow: create-github-issue, open-pull-request, update-roadmap, project-status, and next-issue skills; a gh-pr-create roadmap hook; and code-writer, test-engineer, code-improvement-advisor, ui-ux-front-end-test-engineer, general-worker, and work-distributor agents.",
+  "version": "1.1.0",
+  "description": "Project-agnostic GitHub workflow: create-github-issue, open-pull-request, update-roadmap, update-architecture, project-status, and next-issue skills; a gh-pr-create hook that waits for the roadmap and architecture checks; and code-writer, test-engineer, code-improvement-advisor, ui-ux-front-end-test-engineer, general-worker, and work-distributor agents.",
   "author": {
     "name": "thedavidhanks"
   },
-  "keywords": ["github", "issues", "pull-requests", "roadmap", "project-status", "agents"]
+  "keywords": ["github", "issues", "pull-requests", "roadmap", "architecture", "c4", "mermaid", "project-status", "agents"]
 }

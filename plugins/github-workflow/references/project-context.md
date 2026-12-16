@@ -67,6 +67,11 @@ interactive, don't drive it.
 | **phase source** | Where an issue's phase comes from: `milestone`, `board-field:<name>`, `title-prefix:<regex>`, or `none` | first that yields values: milestones → a board single-select field named `Phase` → a `^P\d+(\.\d+)*` title prefix → `none` |
 | **roadmap path** | The roadmap page | `docs/roadmap.md` |
 | **spec path** | The requirements document, if any | none (look for `docs/*SPEC*.md`) |
+| **architecture path** | The architecture page: description, C4 diagrams, sequence diagrams. `none` opts the repo out: update-architecture records its check and does nothing else, and project-status skips the page | `docs/architecture.md` (also look for `docs/ARCHITECTURE.md`, `ARCHITECTURE.md`) |
+| **architecture sources** | Where the deployed and callable parts are defined, for update-architecture to read | infrastructure as code (`*.tf`, compose, serverless/CDK/k8s/helm), Dockerfiles, CI/deploy workflows, entry points and route/page/job directories, migrations or schema, external API clients |
+| **container grouping** | How to split the container diagram into `subgraph`s | by where things run: a laptop, a cloud account, a vendor's service |
+| **diagram check** | Command that parses every Mermaid block under `docs/` and fails on a broken one | none; update-architecture falls back to the Mermaid CLI via `npx` |
+| **owned-elsewhere pages** | Docs the skills may read but never edit (a platform's or vendor's reference) | none |
 | **audience** | Who the end users are, for plain-English writing | "users"; take a better noun from README/CLAUDE.md |
 | **checks** | Commands that must pass before a PR | `lint`, `typecheck`, `test` scripts that exist in package.json, run with the repo's package manager |
 | **checks caveats** | Known environment artifacts (e.g. build fails in a worktree) and what the test runner does **not** cover | none |

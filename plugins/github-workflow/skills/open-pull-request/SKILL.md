@@ -1,6 +1,6 @@
 ---
 name: open-pull-request
-description: Check a branch before it becomes a pull request against the protected base branch — no secrets, customer data, or stray files in the diff; checks green; human-only changes (schema, deploy, new dependencies) flagged; the roadmap brought in sync by update-roadmap in branch mode; a body with a Closes #N line — then open it after the developer confirms and explain in plain English what it adds, which issue it closes, and how it moves the roadmap. Use whenever a pull request is about to be opened, or when asked to "open a PR", "send a PR", "create a pull request", or "ship this branch".
+description: Check a branch before it becomes a pull request against the protected base branch — no secrets, customer data, or stray files in the diff; checks green; human-only changes (schema, deploy, new dependencies) flagged; the roadmap and the architecture diagrams brought in sync by update-roadmap and update-architecture in branch mode; a body with a Closes #N line — then open it after the developer confirms and explain in plain English what it adds, which issue it closes, and how it moves the roadmap and the architecture. Use whenever a pull request is about to be opened, or when asked to "open a PR", "send a PR", "create a pull request", or "ship this branch".
 allowed-tools: Bash(gh *), Bash(git *), Bash(npm *), Bash(pnpm *), Bash(yarn *), Bash(mkdir *), Read, Edit
 ---
 
@@ -42,10 +42,11 @@ uncommitted changes come along).
 
 Uncommitted changes are the developer's: ask whether they belong in
 this pull request before committing any of them. **Exception:** an
-uncommitted edit to the roadmap file left by `update-roadmap` (it
-leaves edits uncommitted when run on the base branch) belongs in the
-next PR by design — commit it on the branch as its own `docs:` commit,
-and say so.
+uncommitted edit to the roadmap file left by `update-roadmap`, or to
+the architecture page left by `update-architecture` (both leave edits
+uncommitted when run on the base branch), belongs in the next PR by
+design — commit each on the branch as its own `docs:` commit, and say
+so.
 
 Find the issue or issues the branch closes. Start with the branch name
 (`code-writer/p11-5-calendar` → the P11.5 issue; `fix/123-…` → Issue
@@ -115,26 +116,38 @@ confirm — layout, a form, a component the test runner doesn't collect
 — say so explicitly. A green suite is not evidence that a screen
 renders.
 
-## 5. The roadmap
+## 5. The roadmap and the architecture page
 
-Run the `github-workflow:update-roadmap` skill in **branch mode**,
-with this branch and the issues from step 1 as its trigger. It judges
-the roadmap against GitHub plus this branch. If the page needs an edit
-— or the repo has no roadmap yet — it commits it on this branch, so the
-edit merges with the change it describes, and hands back what it
-changed. It then records that the roadmap was checked at the branch's
-`HEAD`; the plugin's `gh pr create` hook refuses to open the PR without
-that record. So **don't commit anything after this step** — if you
-must, run update-roadmap again.
+Run two skills in **branch mode**, one after the other, each with this
+branch and the issues from step 1 as its trigger:
 
-**Most branches come back `No change needed (gate: …)` after a few
-commands.** That one line is the step completing, not being skipped:
-put it in the body's report as "needed no change" and move on. Don't
-re-run it or second-guess the gate.
+1. `github-workflow:update-roadmap` judges the roadmap against GitHub
+   plus this branch. If the page needs an edit — or the repo has no
+   roadmap yet — it commits it on this branch.
+2. `github-workflow:update-architecture` judges the architecture page
+   (C4 and sequence diagrams) the same way. If a part, an interaction,
+   or a process changed, it commits the edit on this branch. If the
+   repo has no architecture page, it says `No architecture page yet`
+   and changes nothing; it drafts one only when the developer asks.
+   If the repo opted out (architecture path `none`), it says
+   `Architecture page: opted out` and changes nothing.
 
-The roadmap lags GitHub by one PR by design: if this PR closes a
-phase's last open issue, the `(complete)` mark lands in the next PR.
-Say "the phase completes when this merges" in step 7.
+Each edit merges with the change it describes. Each skill hands back
+what it changed and records that its page was checked at the branch's
+`HEAD`. The plugin's `gh pr create` hook refuses to open the PR
+without both records. A commit that touches only the two pages keeps
+the records valid. Any other commit voids them, so **don't commit
+anything else after this step** — if you must, run both skills again.
+
+**Most branches come back `No change needed (gate: …)` from both after
+a few commands.** That one line is the step completing, not being
+skipped: put it in the body's report as "needed no change" and move
+on. Don't re-run it or second-guess the gate.
+
+Both pages lag GitHub by one PR by design. If this PR closes a phase's
+last open issue, the `(complete)` mark lands in the next PR. If it
+closes a part's last open issue, the part turns `complete` in the next
+PR. Say "<phase or part> completes when this merges" in step 7.
 
 ## 6. The body
 
@@ -164,6 +177,12 @@ the issue as [Issue #N](<repo url>/issues/N).>
 
 <"Needed no change." or what update-roadmap changed on the page, with
 links. Note "<phase> completes when this merges" when it does.>
+
+## Architecture
+
+<"Needed no change.", "No architecture page yet.", "Opted out.", or what
+update-architecture now draws differently, e.g. "the worker is drawn
+in progress", with links and the diagram check that ran.>
 
 ## Needs a human after merge
 
@@ -229,8 +248,12 @@ clause>. This PR covers <which part>. Still open in the phase after it:
 "nothing: the phase completes when this merges". The roadmap page
 itself <was updated in this PR to say …> / <needed no change>.
 
-**Checks:** <secret scan, stray files, each check with counts, roadmap:
-one line each, with any fix this skill made.>
+**Architecture:** <what the architecture page now draws differently,
+e.g. "the uptime checker is drawn in progress">, or "needed no change",
+or "no architecture page yet", or "opted out".
+
+**Checks:** <secret scan, stray files, each check with counts, roadmap,
+architecture: one line each, with any fix this skill made.>
 
 **Before merging:** <read the diff; plus any schema apply, deploy, or
 browser check from steps 3–4.>

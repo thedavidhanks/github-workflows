@@ -1,5 +1,5 @@
 {
-  "description": "Block `gh pr create` until update-roadmap has checked the roadmap at the branch's current HEAD.",
+  "description": "Block `gh pr create` until update-roadmap and update-architecture have checked their pages at the branch's current HEAD.",
   "hooks": {
     "PreToolUse": [
       {
@@ -7,7 +7,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/check-roadmap.js\"",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/check-pr-docs.js\"",
             "timeout": 15
           }
         ]

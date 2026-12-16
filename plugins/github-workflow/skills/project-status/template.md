@@ -69,4 +69,4 @@ In flight:
 
 ## Notes
 
-- {Anything odd: a CLI signed out, missing `project` scope, a ready issue whose dependency is still open, an issue closed but not deployed, a deploy with no commit stamp, the roadmap missing or disagreeing with GitHub (and what update-roadmap did about it). "None." if nothing.}
+- {Anything odd: a CLI signed out, missing `project` scope, a ready issue whose dependency is still open, an issue closed but not deployed, a deploy with no commit stamp, the roadmap missing or disagreeing with GitHub (and what update-roadmap did about it), the architecture page missing or disagreeing with GitHub (and what update-architecture did about it). "None." if nothing.}

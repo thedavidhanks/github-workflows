@@ -1,6 +1,6 @@
 ---
 name: project-status
-description: Report the current repository's status in a fixed format — current and next phase, what users can actually do today, where the app is running, the next issue to work on, and whether the latest closed issue has reached production — by reading the roadmap and GitHub issues, pull requests, board, and deployments. Hands roadmap disagreements to update-roadmap. Use when asked for "status", "where are we", "project status", "what's next", or "what's deployed".
+description: Report the current repository's status in a fixed format — current and next phase, what users can actually do today, where the app is running, the next issue to work on, and whether the latest closed issue has reached production — by reading the roadmap, the architecture page, and GitHub issues, pull requests, board, and deployments. Hands roadmap disagreements to update-roadmap and architecture-page disagreements to update-architecture. Use when asked for "status", "where are we", "project status", "what's next", or "what's deployed".
 allowed-tools: Bash(gh *), Bash(git *), Bash(gcloud *), Bash(vercel *), Bash(fly *), Read
 ---
 
@@ -14,7 +14,8 @@ value can't be found, write `unknown` and say why in **Notes**.
 **This skill only reads.** It never closes, comments on, labels, or
 moves an issue or board card, never edits a file, and never deploys.
 Correcting the roadmap is `github-workflow:update-roadmap`'s job
-(step 7).
+(step 7). Correcting the architecture page is
+`github-workflow:update-architecture`'s job (step 8).
 
 GitHub holds status; the roadmap holds each phase's intent; the spec
 (if any) holds requirements. Where GitHub and the roadmap disagree,
@@ -30,8 +31,8 @@ Build the project context described in
 `${CLAUDE_PLUGIN_ROOT}/references/project-context.md` — read that file
 first. This skill needs nearly all of it: **repo**, **base branch**,
 **board** and its fields, **phase source**, **roadmap path**, **spec
-path**, **audience**, **deploy targets**, and any **critical path** the
-config names. Follow its linking conventions.
+path**, **architecture path**, **audience**, **deploy targets**, and
+any **critical path** the config names. Follow its linking conventions.
 
 ### `gh` (and deploy CLIs) may not be signed in
 
@@ -171,3 +172,31 @@ those disagreements as its trigger. It edits the roadmap: committed on
 the current branch if that is a feature branch, left uncommitted if on
 the base branch, so the next PR carries it either way. Tell the
 developer which happened. If nothing disagrees, don't run it.
+
+## 8. Architecture-page disagreements
+
+Skip this step when the **architecture path** is `none`. When the page
+doesn't exist, say so in one **Notes** line and don't run anything:
+drafting a page is the developer's call, not a status finding.
+
+Otherwise, read the page (`git show origin/<base>:<architecture path>`)
+and compare it with the issues from step 1. This is a cheap read, not
+update-architecture's full comparison. Look only for these
+disagreements:
+
+1. A node or process heading is drawn `inprogress`, `planned`,
+   `(in progress)`, or `(planned)`, but every issue that builds it is
+   closed.
+2. A node or process heading is drawn `planned` or `(planned)`, but an
+   issue that builds it is closed or has an open pull request.
+3. A phase the roadmap or GitHub names adds a part or a process that
+   the page neither draws nor gives a placeholder.
+4. The page draws a part that no issue, phase, or file on the base
+   branch mentions any more.
+
+Expect the page to lag by up to one PR, as the roadmap does. Still
+note each disagreement in **Notes**. If any exist, run the
+`github-workflow:update-architecture` skill in **direct mode** and pass
+those disagreements as its trigger. It commits the edit on a feature
+branch and leaves it uncommitted on the base branch. Tell the developer
+which happened. If nothing disagrees, don't run it.

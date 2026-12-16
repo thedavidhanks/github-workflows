@@ -248,15 +248,18 @@ git branch --show-current
 In **branch mode**, after any commit — whether or not anything changed
 — record that the roadmap was checked at this exact commit. The
 plugin's `gh pr create` hook reads this marker and refuses to open a PR
-from a commit the roadmap hasn't been checked against:
+from a commit the roadmap hasn't been checked against. The second line
+names the page, so a later commit that touches only the roadmap or the
+architecture page (update-architecture commits its own edit) doesn't
+invalidate the record:
 
 ```bash
 marker="$(git rev-parse --git-path github-workflow/roadmap-checked)"
-mkdir -p "$(dirname "$marker")" && git rev-parse HEAD > "$marker"
+mkdir -p "$(dirname "$marker")" && printf '%s\n%s\n' "$(git rev-parse HEAD)" "<roadmap>" > "$marker"
 ```
 
-Any later commit on the branch invalidates the marker, so run this as
-the very last step.
+Any later commit that touches other files invalidates the marker, so
+run this as the very last step.
 
 Then hand back:
 

@@ -25,6 +25,14 @@ contains no secrets, only names and locations of secrets.
 - **Spec:** docs/SPEC.md — cite sections as `§N`
 - **Critical path:** issues or phases that outrank Priority when choosing the next issue (e.g. the deploy chain)
 
+## Architecture
+
+- **Architecture page:** docs/architecture.md   <!-- C4 + sequence diagrams in Mermaid. Write "none" to opt out: every PR then reports "Architecture page: opted out" and nothing else runs. -->
+- **Architecture sources:** `infra/*.tf`, `Dockerfile`, `src/routes/`, `db/migrations/` — where update-architecture finds the deployed parts, routes, jobs, and data model
+- **Container grouping:** how to split the container diagram, e.g. "outside AWS / inside AWS, and inside it the shared account vs. this app's account"
+- **Diagram check:** `node scripts/check-diagrams/check.mjs docs/*.md`   <!-- An example of a script the repo would provide; the plugin ships none. It must parse every Mermaid block and exit non-zero on a broken one. Omit this line to use the Mermaid CLI via npx, which downloads a headless Chromium on first run. -->
+- **Owned elsewhere:** pages to read but never edit, e.g. a platform team's reference docs
+
 ## Checks
 
 ```bash
